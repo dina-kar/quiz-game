@@ -1,0 +1,67 @@
+.main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, 
+        #5C94FC 0%, 
+        #5C94FC 60%, 
+        #43B047 60%, 
+        #43B047 100%
+    );
+    position: relative;
+    overflow: hidden;
+    image-rendering: pixelated;
+}
+
+/* Decorative pixel clouds */
+.main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 50%;
+    background-image: 
+        radial-gradient(ellipse 100px 50px at 5% 20%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 70px 35px at 7% 23%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 120px 60px at 25% 35%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 80px 40px at 27% 38%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 90px 45px at 60% 15%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 60px 30px at 62% 18%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 100px 50px at 85% 28%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 70px 35px at 87% 31%, #fff 48%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.9;
+}
+
+/* Brick ground pattern */
+.main::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            #C84C0C 0px,
+            #C84C0C 30px,
+            #9a3800 30px,
+            #9a3800 32px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #C84C0C 0px,
+            #C84C0C 14px,
+            #9a3800 14px,
+            #9a3800 16px
+        );
+    background-size: 64px 32px;
+    pointer-events: none;
+    z-index: 0;
+    border-top: 4px solid #8B4513;
+}

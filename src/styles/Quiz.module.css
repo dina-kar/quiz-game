@@ -1,0 +1,676 @@
+/* Quiz.module.css - Mario-Style 8-bit Theme */
+/* This file provides fallback/legacy styles - main styling now uses Tailwind + 8bitcn */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Base retro font */
+.retro {
+    font-family: 'Press Start 2P', cursive !important;
+}
+
+/* Overlay - Underground Theme */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 46, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            #1a1a2e 0px,
+            #1a1a2e 30px,
+            #151525 30px,
+            #151525 32px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            #1a1a2e 0px,
+            #1a1a2e 14px,
+            #151525 14px,
+            #151525 16px
+        );
+    background-size: 64px 32px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Quiz Modal - Question Block Style */
+.modal {
+    background: linear-gradient(180deg, #2a2a4a 0%, #1a1a2e 100%);
+    border: 6px solid #F8B800;
+    padding: 24px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 
+        8px 8px 0 rgba(0,0,0,0.5),
+        inset 4px 4px 0 rgba(255,255,255,0.1);
+    animation: blockBump 0.3s ease;
+}
+
+.bossModal {
+    border-color: #E52521;
+    background: linear-gradient(180deg, #4a1010 0%, #2a0808 100%);
+}
+
+@keyframes blockBump {
+    0% { transform: translateY(20px); opacity: 0; }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Header Badges */
+.header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.levelBadge,
+.categoryBadge,
+.difficultyBadge {
+    padding: 8px 14px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    text-transform: uppercase;
+    border: 4px solid #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+}
+
+.levelBadge {
+    background: #F8B800;
+    color: #8B4513;
+}
+
+.categoryBadge {
+    background: #049CD8;
+    color: #fff;
+}
+
+.difficultyBadge {
+    background: #888;
+    color: #fff;
+}
+
+.difficultyBadge[data-difficulty="easy"] {
+    background: #43B047;
+}
+
+.difficultyBadge[data-difficulty="medium"] {
+    background: #F5A623;
+    color: #8B4513;
+}
+
+.difficultyBadge[data-difficulty="hard"] {
+    background: #E52521;
+}
+
+/* Timer - Retro Progress Bar */
+.timerContainer {
+    position: relative;
+    height: 20px;
+    background: #333;
+    border: 4px solid #fff;
+    margin-bottom: 16px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+}
+
+.timerBar {
+    height: 100%;
+    transition: width 1s linear;
+    background: #43B047;
+}
+
+.timerBar.warning {
+    background: #F5A623;
+}
+
+.timerBar.danger {
+    background: #E52521;
+    animation: blink8bit 0.5s step-end infinite;
+}
+
+@keyframes blink8bit {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.5; }
+}
+
+.timerText {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+/* Question Block */
+.questionContainer {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #1a1a2e;
+    border: 4px solid #8B4513;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.question {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    color: #ffffff;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Options - Brick Block Style */
+.optionsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.optionButton {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    background: #8B4513;
+    border: 4px solid #fff;
+    cursor: pointer;
+    transition: transform 0.1s;
+    text-align: left;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.2);
+}
+
+.optionButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 
+        6px 6px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.2);
+}
+
+.optionButton:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 
+        2px 2px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.2);
+}
+
+.optionButton.selected {
+    background: #a0522d;
+    border-color: #FFD700;
+}
+
+.optionButton.correct {
+    background: #43B047;
+    border-color: #fff;
+    animation: powerUp 0.5s ease;
+}
+
+.optionButton.incorrect {
+    background: #E52521;
+    border-color: #fff;
+}
+
+@keyframes powerUp {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.optionButton:disabled {
+    cursor: default;
+}
+
+.optionLetter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #F8B800;
+    border: 2px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    color: #8B4513;
+    flex-shrink: 0;
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4);
+}
+
+.optionText {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #ffffff;
+    flex: 1;
+    line-height: 1.6;
+}
+
+.checkmark,
+.xmark {
+    font-size: 24px;
+    margin-left: auto;
+}
+
+.checkmark {
+    animation: coinSpin 0.5s ease;
+}
+
+@keyframes coinSpin {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.2); }
+}
+
+/* Result - Power Up Box */
+.result {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 4px solid #fff;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+    animation: blockBump 0.3s ease;
+}
+
+.resultCorrect {
+    background: linear-gradient(180deg, #43B047 0%, #2a7a2a 100%);
+}
+
+.resultIncorrect {
+    background: linear-gradient(180deg, #E52521 0%, #8a0000 100%);
+}
+
+.resultHeader {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.explanation {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    margin: 0 0 16px 0;
+}
+
+.xpGain {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #FFD700;
+    border: 4px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    color: #8B4513;
+    margin-bottom: 16px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+    animation: coinSpin 0.5s ease infinite;
+}
+
+.continueButton {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    background: #43B047;
+    border: 4px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.1s;
+    text-transform: uppercase;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+}
+
+.continueButton:hover {
+    transform: translateY(-2px);
+}
+
+.continueButton:active {
+    transform: translateY(2px);
+}
+
+/* Footer Stats - HUD Style */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 4px solid #8B4513;
+}
+
+.rank {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #E52521;
+}
+
+.xp {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #FFD700;
+}
+
+.streak {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #F5A623;
+}
+
+/* Codex Modal - Castle Theme */
+.codexModal {
+    background: linear-gradient(180deg, #4a2a2a 0%, #2a1a1a 100%);
+    border: 6px solid #E52521;
+    padding: 24px;
+    width: 95%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+    animation: blockBump 0.3s ease;
+}
+
+.codexHeader {
+    position: relative;
+    text-align: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 4px solid #8B4513;
+}
+
+.codexTitle {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    color: #FFD700;
+    margin: 0;
+    text-shadow: 
+        2px 2px 0 #8a6800,
+        4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.codexSubtitle {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #888;
+    margin: 8px 0 0 0;
+}
+
+.closeButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: #E52521;
+    border: 4px solid #fff;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+}
+
+.closeButton:hover {
+    transform: scale(1.1);
+}
+
+/* Category Tabs - Pipe Style */
+.categoryTabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 16px;
+    border-bottom: 4px solid #8B4513;
+}
+
+.categoryTab {
+    padding: 10px 14px;
+    background: #8B4513;
+    border: 4px solid #5a2d0a;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.1s;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+.categoryTab:hover {
+    background: #a0522d;
+}
+
+.categoryTab.activeTab {
+    background: #43B047;
+    border-color: #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+}
+
+/* Terms Grid - Question Blocks */
+.termsContainer {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 16px;
+}
+
+.termsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.termCard {
+    padding: 16px;
+    min-height: 100px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 4px solid;
+}
+
+.termCard.unlocked {
+    background: #F8B800;
+    border-color: #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+    animation: questionPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes questionPulse {
+    0%, 100% { 
+        box-shadow: 
+            4px 4px 0 rgba(0,0,0,0.5),
+            inset 0 0 20px rgba(255,255,255,0.3);
+    }
+    50% { 
+        box-shadow: 
+            4px 4px 0 rgba(0,0,0,0.5),
+            inset 0 0 30px rgba(255,255,255,0.5);
+    }
+}
+
+.termCard.unlocked:hover {
+    transform: translateY(-4px);
+}
+
+.termCard.locked {
+    background: #333;
+    border-color: #555;
+    cursor: default;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+.termName {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #8B4513;
+    margin: 0 0 8px 0;
+}
+
+.termCategory {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 6px;
+    color: #fff;
+    text-transform: uppercase;
+    background: #8B4513;
+    padding: 4px 8px;
+    border: 2px solid #5a2d0a;
+}
+
+.lockIcon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    opacity: 0.3;
+}
+
+.lockedText {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 6px;
+    color: #555;
+    margin: 0;
+}
+
+/* Term Detail Popup */
+.termDetail {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(180deg, #049CD8 0%, #026a9a 100%);
+    border: 6px solid #fff;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    z-index: 1001;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.5);
+    animation: blockBump 0.3s ease;
+}
+
+.closeDetail {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: #E52521;
+    border: 2px solid #fff;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.closeDetail:hover {
+    transform: scale(1.1);
+}
+
+.detailTitle {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    color: #fff;
+    margin: 0 0 8px 0;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.detailCategory {
+    display: inline-block;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #fff;
+    background: #E52521;
+    padding: 4px 12px;
+    border: 2px solid #fff;
+    margin-bottom: 16px;
+}
+
+.detailDefinition {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.8;
+    margin: 0;
+    padding: 16px;
+    background: #1a1a2e;
+    border: 4px solid #8B4513;
+}
+
+/* Codex Footer */
+.codexFooter {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 16px;
+    border-top: 4px solid #8B4513;
+    background: #1a0a0a;
+    margin: 0 -24px -24px;
+    padding: 16px 24px;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.statLabel {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 6px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.statValue {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #FFD700;
+}
+
+/* Custom Scrollbar - Pixel Style */
+.termsContainer::-webkit-scrollbar {
+    width: 12px;
+}
+
+.termsContainer::-webkit-scrollbar-track {
+    background: #8B4513;
+    border: 2px solid #5a2d0a;
+}
+
+.termsContainer::-webkit-scrollbar-thumb {
+    background: #F8B800;
+    border: 2px solid #fff;
+}
+
+.termsContainer::-webkit-scrollbar-thumb:hover {
+    background: #FFD700;
+}

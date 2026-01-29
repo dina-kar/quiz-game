@@ -1,0 +1,558 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    /* Mario Color Palette */
+    --mario-red: #E52521;
+    --mario-blue: #049CD8;
+    --mario-yellow: #FBD000;
+    --mario-green: #43B047;
+    --mario-brown: #8B4513;
+    --mario-orange: #F5A623;
+    --mario-sky: #5C94FC;
+    --mario-brick: #C84C0C;
+    --mario-ground: #E0A060;
+    --mario-dark: #1a1a2e;
+    --mario-pipe-green: #00A800;
+    --mario-coin-gold: #FFD700;
+    --question-block: #F8B800;
+    --super-star: #FFE135;
+    --fire-flower: #FF6347;
+    --mushroom-red: #FF0000;
+    --mushroom-white: #FFFFFF;
+    
+    /* Shadcn Theme Variables - Mario Theme */
+    --radius: 0;
+    --background: oklch(0.22 0.02 250);
+    --foreground: oklch(0.98 0.01 90);
+    --card: oklch(0.18 0.02 250);
+    --card-foreground: oklch(0.98 0.01 90);
+    --popover: oklch(0.18 0.02 250);
+    --popover-foreground: oklch(0.98 0.01 90);
+    --primary: oklch(0.72 0.18 55);
+    --primary-foreground: oklch(0.25 0.05 30);
+    --secondary: oklch(0.55 0.2 25);
+    --secondary-foreground: oklch(0.98 0.01 90);
+    --muted: oklch(0.35 0.05 250);
+    --muted-foreground: oklch(0.75 0.02 90);
+    --accent: oklch(0.65 0.2 140);
+    --accent-foreground: oklch(0.15 0.02 140);
+    --destructive: oklch(0.55 0.25 25);
+    --border: oklch(0.45 0.05 30);
+    --input: oklch(0.25 0.02 250);
+    --ring: oklch(0.72 0.18 55);
+    --chart-1: oklch(0.55 0.25 25);
+    --chart-2: oklch(0.65 0.2 140);
+    --chart-3: oklch(0.72 0.18 55);
+    --chart-4: oklch(0.6 0.2 220);
+    --chart-5: oklch(0.7 0.2 60);
+    --sidebar: oklch(0.18 0.02 250);
+    --sidebar-foreground: oklch(0.98 0.01 90);
+    --sidebar-primary: oklch(0.72 0.18 55);
+    --sidebar-primary-foreground: oklch(0.25 0.05 30);
+    --sidebar-accent: oklch(0.55 0.2 25);
+    --sidebar-accent-foreground: oklch(0.98 0.01 90);
+    --sidebar-border: oklch(0.45 0.05 30);
+    --sidebar-ring: oklch(0.72 0.18 55);
+}
+
+@theme inline {
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-3xl: 0;
+    --radius-4xl: 0;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    background-color: var(--mario-dark);
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+}
+
+/* 8-bit Retro Font Override */
+.retro, [class*="retro"] {
+    font-family: 'Press Start 2P', cursive !important;
+}
+
+/* Main App Container - Mario World Background */
+#app {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, 
+        var(--mario-sky) 0%, 
+        var(--mario-sky) 70%, 
+        #3a7fd5 100%
+    );
+    position: relative;
+}
+
+/* Pixel Cloud Pattern */
+#app::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 40%;
+    background-image: 
+        radial-gradient(ellipse 100px 50px at 8% 15%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 70px 35px at 10% 18%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 100px 50px at 25% 30%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 70px 35px at 27% 33%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 120px 60px at 55% 12%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 80px 40px at 57% 15%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 90px 45px at 80% 25%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 60px 30px at 82% 28%, #fff 48%, transparent 50%),
+        radial-gradient(ellipse 80px 40px at 92% 8%, #fff 48%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.95;
+}
+
+/* Decorative Hills/Ground */
+#app::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: 
+        linear-gradient(90deg, 
+            transparent 0%, 
+            var(--mario-green) 5%, 
+            var(--mario-green) 15%, 
+            transparent 20%,
+            transparent 30%,
+            var(--mario-green) 35%,
+            var(--mario-green) 50%,
+            transparent 55%,
+            transparent 70%,
+            var(--mario-green) 75%,
+            var(--mario-green) 90%,
+            transparent 95%
+        );
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Game container styling - Pixel Border */
+#game-container {
+    position: relative;
+    z-index: 1;
+    border: 6px solid var(--mario-brown);
+    box-shadow: 
+        inset 4px 4px 0 rgba(255,255,255,0.2),
+        inset -4px -4px 0 rgba(0,0,0,0.3),
+        8px 8px 0 rgba(0,0,0,0.4);
+    overflow: hidden;
+    background: var(--mario-dark);
+}
+
+/* HUD Overlay - Mario Style */
+.hud-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 24px;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%);
+    border-bottom: 4px solid var(--mario-brick);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    pointer-events: auto;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.rank-badge {
+    padding: 10px 14px;
+    background: var(--mario-red);
+    border: 4px solid #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.xp-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--question-block);
+    border: 4px solid #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+}
+
+.xp-label {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 6px;
+    color: var(--mario-brown);
+}
+
+.xp-value {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: var(--mario-brown);
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+}
+
+.streak-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--fire-flower);
+    border: 4px solid #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3);
+}
+
+.streak-icon {
+    font-size: 12px;
+}
+
+.streak-value {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    color: #fff;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+/* Button styles - Mario Block Style */
+.button {
+    padding: 12px 20px;
+    background: var(--question-block);
+    color: var(--mario-brown);
+    border: 4px solid #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        inset -2px -2px 0 rgba(0,0,0,0.2);
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        6px 6px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        inset -2px -2px 0 rgba(0,0,0,0.2);
+}
+
+.button:active {
+    transform: translateY(2px);
+    box-shadow: 
+        2px 2px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        inset -2px -2px 0 rgba(0,0,0,0.2);
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    background: #888;
+    border-color: #666;
+    color: #444;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* Mario-style pixel text effects */
+.pixel-text-red {
+    color: var(--mario-red);
+    text-shadow: 
+        2px 2px 0 #8a0000,
+        4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.pixel-text-green {
+    color: var(--mario-green);
+    text-shadow: 
+        2px 2px 0 #2a7a2a,
+        4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.pixel-text-yellow {
+    color: var(--mario-yellow);
+    text-shadow: 
+        2px 2px 0 #b89800,
+        4px 4px 0 rgba(0,0,0,0.3);
+}
+
+.pixel-text-blue {
+    color: var(--mario-blue);
+    text-shadow: 
+        2px 2px 0 #026a9a,
+        4px 4px 0 rgba(0,0,0,0.3);
+}
+
+/* Scrollbar styling - Pixel Style */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--mario-brown);
+    border: 2px solid #5a2d0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--question-block);
+    border: 2px solid #fff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mario-yellow);
+}
+
+/* Selection styling */
+::selection {
+    background: var(--mario-yellow);
+    color: var(--mario-brown);
+}
+
+/* Keyframe animations - 8-bit Style */
+@keyframes coin-spin {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.2); }
+}
+
+@keyframes block-bump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes power-up {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes blink-8bit {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@keyframes float-8bit {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes question-pulse {
+    0%, 100% { 
+        background: var(--question-block);
+        box-shadow: inset 0 0 20px rgba(255,255,255,0.3);
+    }
+    50% { 
+        background: #ffd000;
+        box-shadow: inset 0 0 30px rgba(255,255,255,0.5);
+    }
+}
+
+.animate-coin {
+    animation: coin-spin 0.5s ease-in-out infinite;
+}
+
+.animate-bump {
+    animation: block-bump 0.2s ease-out;
+}
+
+.animate-powerup {
+    animation: power-up 0.8s ease-in-out infinite;
+}
+
+.animate-blink {
+    animation: blink-8bit 0.5s step-end infinite;
+}
+
+.animate-float {
+    animation: float-8bit 1.5s ease-in-out infinite;
+}
+
+.animate-question {
+    animation: question-pulse 1.5s ease-in-out infinite;
+}
+
+/* Question Block Pattern */
+.question-block-bg {
+    background: var(--question-block);
+    background-image: 
+        linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.1) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.1) 75%);
+    background-size: 4px 4px;
+}
+
+/* Brick Block Pattern */
+.brick-block-bg {
+    background: var(--mario-brick);
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            var(--mario-brick) 0px,
+            var(--mario-brick) 30px,
+            #9a3800 30px,
+            #9a3800 32px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            var(--mario-brick) 0px,
+            var(--mario-brick) 14px,
+            #9a3800 14px,
+            #9a3800 16px
+        );
+}
+
+/* Pipe Pattern */
+.pipe-block-bg {
+    background: linear-gradient(90deg, 
+        #006800 0%, 
+        var(--mario-pipe-green) 20%, 
+        #00d800 50%, 
+        var(--mario-pipe-green) 80%, 
+        #006800 100%
+    );
+    border: 4px solid #004800;
+}
+
+/* Pixel Border Utility */
+.pixel-border {
+    border: 4px solid #fff;
+    box-shadow: 
+        4px 4px 0 rgba(0,0,0,0.5),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        inset -2px -2px 0 rgba(0,0,0,0.2);
+}
+
+/* Mario Item Box */
+.item-box {
+    background: var(--question-block);
+    border: 4px solid #fff;
+    box-shadow: 
+        inset 4px 4px 0 rgba(255,255,255,0.4),
+        inset -4px -4px 0 rgba(0,0,0,0.3),
+        4px 4px 0 rgba(0,0,0,0.4);
+    position: relative;
+}
+
+.item-box::after {
+    content: '?';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    #game-container {
+        transform: scale(0.9);
+    }
+}
+
+@media (max-width: 768px) {
+    #game-container {
+        transform: scale(0.7);
+    }
+
+    .hud-overlay {
+        padding: 8px 12px;
+    }
+
+    .player-info {
+        gap: 12px;
+    }
+
+    .rank-badge,
+    .xp-container,
+    .streak-container {
+        padding: 6px 10px;
+        font-size: 6px;
+    }
+}
