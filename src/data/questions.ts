@@ -31,7 +31,7 @@ export const level1Questions: Question[] = [
     question: 'What is an "Ad Slot"?',
     options: [
       'A time period when ads are shown',
-      'A specific location on a webpage where an ad can be displayed',
+      'A specific location on a webpage',
       'A type of advertising contract',
       'The price of an advertisement'
     ],
@@ -63,7 +63,7 @@ export const level1Questions: Question[] = [
     question: 'What is "Premium Inventory"?',
     options: [
       'Cheap ad space sold at discount',
-      'High-quality, high-visibility ad placements that command higher prices',
+      'High-quality, high-visibility ad placements',
       'Inventory that expires quickly',
       'Ad space on mobile devices only'
     ],
@@ -80,7 +80,7 @@ export const level1Questions: Question[] = [
     options: [
       'Cost Per Mile',
       'Clicks Per Minute',
-      'Cost Per Mille (thousand impressions)',
+      'Cost Per Mille',
       'Conversion Performance Metric'
     ],
     correctAnswer: 2,
@@ -111,7 +111,7 @@ export const level1Questions: Question[] = [
     question: 'What is "Remnant Inventory"?',
     options: [
       'Premium ad space on the homepage',
-      'Unsold ad inventory, typically sold at lower prices through programmatic channels',
+      'Unsold ad inventory',
       'Inventory reserved for specific advertisers',
       'Video ad space only'
     ],
@@ -179,7 +179,7 @@ export const level2Questions: Question[] = [
     question: 'How does an SSP help publishers?',
     options: [
       'It creates advertisements for them',
-      'It connects inventory to multiple demand sources to maximize competition and revenue',
+      'It connects inventory to multiple demand sources',
       'It blocks all advertisements',
       'It designs websites'
     ],
@@ -195,7 +195,7 @@ export const level2Questions: Question[] = [
     question: 'What is "Header Bidding"?',
     options: [
       'Bidding that happens in the header of an email',
-      'An advanced technique where multiple demand sources bid simultaneously before the ad server',
+      'Multiple demand sources bid simultaneously before the ad server',
       'The first bid in an auction',
       'A type of display advertisement'
     ],
@@ -247,7 +247,7 @@ export const level3Questions: Question[] = [
     question: 'What is a DMP?',
     options: [
       'Digital Marketing Protocol',
-      'Data Management Platform - a system that collects and organizes audience data',
+      'Data Management Platform',
       'Display Media Player',
       'Demand Matching Process'
     ],
@@ -262,7 +262,7 @@ export const level3Questions: Question[] = [
     difficulty: 'hard',
     question: 'What is the difference between First-Party and Third-Party data?',
     options: [
-      'First-party data is collected by the advertiser/publisher; third-party is bought from external sources',
+      'First-party data is collected, third-party is bought',
       'Third-party data is more accurate',
       'First-party data is illegal to use',
       'There is no difference'
@@ -279,7 +279,7 @@ export const level3Questions: Question[] = [
     question: 'What is "Retargeting"?',
     options: [
       'Changing the target of an ad campaign',
-      'Showing ads to users who previously visited your website or interacted with your brand',
+      'Showing ads to users who previously visited your website/brand',
       'Targeting ads to multiple countries',
       'A type of ad fraud'
     ],
@@ -367,7 +367,7 @@ export const level4Questions: Question[] = [
     question: 'What is an Ad Exchange?',
     options: [
       'A physical marketplace where ads are traded',
-      'A digital marketplace connecting SSPs and DSPs for real-time ad transactions',
+      'A digital marketplace connecting SSPs and DSPs',
       'A type of advertising agency',
       'A file format for advertisements'
     ],
@@ -388,7 +388,7 @@ export const bossQuestions: Question[] = [
     question: 'What does GAMA refer to in AdTech?',
     options: [
       'General Advertising Management Association',
-      'Google, Apple, Meta, and Amazon - the major "Walled Gardens"',
+      'Google, Apple, Meta, and Amazon"',
       'Global Advertising Metrics Agency',
       'Guaranteed Ad Matching Algorithm'
     ],
@@ -404,7 +404,7 @@ export const bossQuestions: Question[] = [
     question: 'What is a "Walled Garden" in advertising?',
     options: [
       'A type of garden used in ad photoshoots',
-      'A closed ecosystem where a company controls all data and transactions within it',
+      'A closed ecosystem',
       'An anti-virus software for advertisers',
       'A premium ad placement'
     ],
@@ -420,7 +420,7 @@ export const bossQuestions: Question[] = [
     question: 'What is Google\'s "Privacy Sandbox"?',
     options: [
       'A children\'s playground sponsored by Google',
-      'An initiative to create privacy-preserving advertising alternatives to third-party cookies',
+      'An initiative to create privacy-preserving alternatives',
       'A secure data storage solution',
       'A type of malware protection'
     ],
@@ -436,7 +436,7 @@ export const bossQuestions: Question[] = [
     question: 'What is a "Universal ID" in advertising?',
     options: [
       'A government-issued identification',
-      'A persistent identifier that can track users across the web without third-party cookies',
+      'A persistent identifier that can track users without third-party cookies',
       'A type of ad format',
       'A universal pricing system'
     ],
